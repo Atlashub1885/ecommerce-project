@@ -1,0 +1,504 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* 
+  KamiKoto Premium Shop Theme Colors:
+  -----------------------------------------
+  1. Obsidian Black: #0A0A0A (Rich high-contrast primary for typography/borders)
+  2. Pure White: #FFFFFF (Clean primary background, no dark mode)
+  3. Vermilion: #B91C1C (Vibrant forged-steel crimson representing fire)
+  4. Craftsmanship Gold: #C5A880 (Luxurious warm brass/gold accent representing steelcraft)
+  5. Sage Green: #16A34A (Clean success/in-stock badge green)
+  6. Slate/Misty Grey: #F8FAFC / #F1F5F9 (Subtle structural panel colors)
+*/
+
+:root {
+  --primary: #0a0a0a;
+  --primary-light: #1e293b;
+  --accent: #b91c1c; /* Vermilion */
+  --accent-gold: #c5a880; /* Craftsmanship Gold */
+  --background: #ffffff;
+  --surface: #f8fafc;
+  --text-main: #0a0a0a;
+  --text-muted: #64748b;
+  --border-radius: 16px;
+  --shadow-premium: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-premium-hover: 0 10px 20px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  --shadow-premium-xl: 0 20px 30px -5px rgba(0, 0, 0, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.05);
+}
+
+@layer base {
+  body {
+    @apply font-['Inter'] antialiased text-gray-900 bg-white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-gray-900;
+  }
+}
+
+@layer components {
+  .premium-shadow {
+    box-shadow: var(--shadow-premium);
+  }
+  
+  .premium-shadow-hover {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+  }
+  
+  @media (hover: hover) {
+    .premium-shadow-hover:hover {
+      box-shadow: var(--shadow-premium-xl);
+      transform: translateY(-2px);
+    }
+  }
+
+  .premium-card {
+    @apply bg-white border border-gray-100 rounded-[20px] premium-shadow-hover p-6;
+  }
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors;
+}
+
+/* Loading animations */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
+/* Enhanced loading screen styles */
+.loading-screen {
+  @apply bg-gray-900 flex items-center justify-center;
+}
+
+/* Pulse animation for loading indicators */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Receipt PDF Styling */
+.receipt-container {
+  font-family: 'Inter', sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+  background: white;
+  color: #111827;
+}
+
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.store-info h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 5px;
+  @apply text-gray-900;
+}
+
+.receipt-info h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.items-section {
+  margin-bottom: 30px;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.items-table th {
+  background: #f9fafb;
+  padding: 12px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+  @apply text-gray-600 uppercase tracking-wider border-b border-gray-100;
+}
+
+.items-table td {
+  padding: 16px 12px;
+  @apply border-b border-gray-50 text-gray-800;
+}
+
+.summary-section {
+  margin-bottom: 30px;
+  padding: 24px;
+  @apply bg-gray-50 rounded-2xl;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  @apply text-gray-600;
+}
+
+.summary-row.total {
+  @apply font-bold text-gray-900 text-lg mt-4 pt-4 border-t border-gray-200;
+}
+
+.footer {
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid #f3f4f6;
+  @apply text-gray-400 text-sm;
+}
+
+/* Peak 2020 Premium Toast Redesign */
+.Toastify__toast-container {
+  width: auto !important;
+  max-width: 90vw;
+  padding: 0;
+  top: 1.5rem !important;
+}
+
+/* Ensure centering on both mobile and desktop */
+.Toastify__toast-container--top-center {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+.Toastify__toast {
+  @apply rounded-[28px] p-0 mb-4 overflow-hidden;
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 20px 50px -12px rgba(0, 0, 0, 0.15) !important;
+  min-height: 64px;
+}
+
+/* Premium Mobile Animation */
+@media (max-width: 767px) {
+  .Toastify__toast-container {
+    width: 90vw !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+  
+  .Toastify--animate {
+    animation-duration: 0.6s;
+  }
+}
+
+.Toastify__toast-body {
+  @apply p-4 px-6 flex items-center gap-4;
+  margin: 0;
+}
+
+.Toastify__toast-body > div:last-child {
+  @apply text-sm font-bold tracking-tight text-gray-900 leading-tight;
+}
+
+.Toastify__toast--success .Toastify__toast-icon {
+  fill: #10b981 !important;
+}
+
+.Toastify__toast--error .Toastify__toast-icon {
+  fill: #ef4444 !important;
+}
+
+.Toastify__toast--warning .Toastify__toast-icon {
+  fill: #f59e0b !important;
+}
+
+.Toastify__toast--info .Toastify__toast-icon {
+  fill: #3b82f6 !important;
+}
+
+.Toastify__close-button {
+  @apply mr-4 opacity-30 hover:opacity-100 transition-opacity;
+  color: #000 !important;
+  align-self: center;
+}
+
+.Toastify__progress-bar {
+  height: 3px !important;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.1), rgba(0,0,0,0.3)) !important;
+}
+
+.Toastify__progress-bar--success {
+  background: #10b981 !important;
+}
+
+.Toastify__progress-bar--error {
+  background: #ef4444 !important;
+}
+
+/* Ensure centering on desktop */
+@media (min-width: 768px) {
+  .Toastify__toast-container--top-center {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+}
+
+/* World-Class Shopify heavy animated buttons & Shiny Ribbon sweeps */
+@keyframes shiny-sweep {
+  0% {
+    left: -120%;
+  }
+  30% {
+    left: 120%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+.btn-shiny-ribbon {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn-shiny-ribbon::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -120% !important;
+  width: 60% !important;
+  height: 100% !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  transform: skewX(-25deg) !important;
+  animation: shiny-sweep 3.5s infinite ease-in-out !important;
+  pointer-events: none !important;
+}
+
+/* Shopify style premium animated outline/lift button */
+.btn-shopify {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-shopify:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+.btn-shopify:active {
+  transform: translateY(1px) !important;
+}
+
+/* PWA safe area utilities */
+.pwa-top-padding {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (min-width: 768px) {
+  .pwa-top-padding {
+    padding-top: 0px !important;
+  }
+}
+
+.pwa-announcement-padding {
+  padding-top: env(safe-area-inset-top, 0px);
+  height: calc(2.25rem + env(safe-area-inset-top, 0px));
+}
+
+@media (min-width: 768px) {
+  .pwa-announcement-padding {
+    padding-top: 0px;
+    height: 2.25rem; /* Fallback equivalent to h-9 */
+  }
+}
+
+/* ==========================================================================
+   Deep GPU-Accelerated & PWA Rendering System
+   Ensures 120Hz native scrolling, zero layout shifts, and absolute smoothness.
+   ========================================================================== */
+
+/* 1. Global Rendering and Scroll Smoothing System */
+html, body {
+  /* Lock standard browser bouncing to avoid elastic stutter on body scroll */
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Disable hover animations on touchscreen devices to prevent sticky lag */
+@media (hover: none) {
+  .premium-shadow-hover:hover,
+  .btn-shopify:hover,
+  .product-card-wrap:hover,
+  button:hover,
+  a:hover {
+    transform: none !important;
+    box-shadow: inherit !important;
+  }
+}
+
+/* Optimize text rendering and touch target highlights globally */
+* {
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+/* Bypass mobile double-tap click delay for instant interactive response */
+button, 
+a, 
+input, 
+select, 
+textarea,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* 2. Targeted Hardware GPU Acceleration Layers
+   Only hardware-accelerate nodes that transition, translate, or float.
+   Avoid accelerating broad containers (like body/main) to protect GPU memory. */
+
+.sticky, 
+nav, 
+.Toastify__toast,
+.modal-overlay,
+.modal-content,
+.drawer-content {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform;
+}
+
+/* Performance layer for images and interactive elements */
+img, 
+.product-card-wrap,
+.btn-shiny-ribbon::after {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* 3. Rendering containment boundaries (isolate layouts to prevent global recalculation) */
+article,
+.premium-card,
+.product-card-wrap {
+  contain: layout paint style;
+}
+
+/* Off-screen/Below-the-fold content rendering deferral (Huge boost to LCP & scroll smoothness) */
+footer,
+.below-the-fold,
+.you-might-also-like-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 400px; /* Reserves space while offscreen to avoid layout shifts */
+}
+
+/* 4. Layout Shift (CLS) Mitigation */
+img {
+  aspect-ratio: attr(width) / attr(height); /* Respect explicit image aspect ratios */
+}
+
+/* =========================================================
+   Permanently remove Razorpay Test Mode Ribbon & Watermark
+   ========================================================= */
+.razorpay-backdrop > span,
+.razorpay-backdrop span,
+.razorpay-container .razorpay-backdrop span,
+div.razorpay-backdrop > span,
+div.razorpay-backdrop span,
+span[style*="rotate(45deg)"][style*="214, 68, 68"],
+span[style*="rotate(45deg)"][style*="rgb(214, 68, 68)"],
+span[style*="rotate(45deg)"][style*="#d64444"],
+span[style*="rotate(45deg)"][style*="dashed"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0) !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  z-index: -999999 !important;
+}
+
+
+/* Mobile portrait: keep page content near full-bleed with hairline side gutters */
+@media (max-width: 639px) and (orientation: portrait) {
+  .container {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    max-width: 100% !important;
+  }
+  .mobile-bleed {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+}
+
+
+/* Desktop: thin Kami-red scrollbar */
+@media (min-width: 1024px) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #D32F2F #F8F1F1;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8F1F1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D32F2F;
+    border-radius: 999px;
+    border: 2px solid #F8F1F1;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B71C1C;
+  }
+}
